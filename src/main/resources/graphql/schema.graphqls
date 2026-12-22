@@ -1,0 +1,36 @@
+type Query {
+    search(query: String!, first: Int! = 10, after: String): TitleConnection!
+    personalizedRows(viewerId: ID!): [DiscoveryRow!]!
+    personalizedRow(viewerId: ID!, rowId: ID!): DiscoveryRow!
+}
+
+type DiscoveryRow {
+    id: ID!
+    label: String!
+    titles(first: Int! = 10, after: String): TitleConnection!
+}
+
+type TitleConnection {
+    edges: [TitleEdge!]!
+    pageInfo: PageInfo!
+}
+
+type TitleEdge {
+    cursor: String!
+    node: Title!
+}
+
+type PageInfo {
+    hasNextPage: Boolean!
+    hasPreviousPage: Boolean!
+    startCursor: String
+    endCursor: String
+}
+
+type Title {
+    id: ID!
+    name: String!
+    releaseYear: Int
+    description: String!
+    genres: [String!]!
+}

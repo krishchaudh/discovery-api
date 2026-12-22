@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: discovery-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/discovery
+    username: discovery
+    password: discovery
+    hikari:
+      maximum-pool-size: 12
+  graphql:
+    graphiql:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        discovery.search.rank: true
+        discovery.catalog.batch: true
+server:
+  shutdown: graceful
