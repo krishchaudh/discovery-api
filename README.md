@@ -1,6 +1,6 @@
 # Discovery API
 
-A Java 21, Spring Boot 3 and Spring for GraphQL service for film discovery. Search a catalog of 2,514 films or fetch personalized rows for a synthetic viewer.
+A search and recommendation service built with Java 21, Spring Boot 3 and Spring for GraphQL. It combines keyword and feature-based ranking to search a catalog and build personalized rows. The demo catalog is 2,514 films from Wikidata.
 
 ## Run
 
