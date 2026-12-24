@@ -1,0 +1,106 @@
+[
+  {
+    "query": "the matrix", "category": "title",
+    "intent": "Find The Matrix (1999).", "grades": {"Q83495": 2}
+  },
+  {
+    "query": "alien", "category": "title",
+    "intent": "Find the original Alien (1979); films in the same series are secondary.",
+    "grades": {"Q103569": 2, "Q104814": 1, "Q108543": 1, "Q115932544": 1}
+  },
+  {
+    "query": "finding nemo", "category": "title",
+    "intent": "Find Finding Nemo (2003).", "grades": {"Q132863": 2}
+  },
+  {
+    "query": "blade runner", "category": "title",
+    "intent": "Find Blade Runner (1982).", "grades": {"Q184843": 2}
+  },
+  {
+    "query": "tar", "category": "title",
+    "intent": "Find Tár (2022) when typed without its accent.", "grades": {"Q108649516": 2}
+  },
+  {
+    "query": "joker folie a deux", "category": "title",
+    "intent": "Find Joker: Folie à Deux (2024) without punctuation or accents.", "grades": {"Q108628759": 2}
+  },
+  {
+    "query": "lord of the rings fellowship", "category": "title",
+    "intent": "Find The Lord of the Rings: The Fellowship of the Ring (2001).", "grades": {"Q127367": 2}
+  },
+  {
+    "query": "ratatouille", "category": "title",
+    "intent": "Find Ratatouille (2007).", "grades": {"Q170035": 2}
+  },
+  {
+    "query": "butter 2020", "category": "disambiguation",
+    "intent": "Find Paul A. Kaufman's Butter (2020).", "grades": {"Q105773089": 2}
+  },
+  {
+    "query": "death race 2008", "category": "disambiguation",
+    "intent": "Find Paul W. S. Anderson's Death Race (2008).", "grades": {"Q1033191": 2}
+  },
+  {
+    "query": "father of the bride 1950", "category": "disambiguation",
+    "intent": "Find Vincente Minnelli's Father of the Bride (1950).", "grades": {"Q1144850": 2}
+  },
+  {
+    "query": "hellraiser 1987", "category": "disambiguation",
+    "intent": "Find Clive Barker's Hellraiser (1987).", "grades": {"Q1162728": 2}
+  },
+  {
+    "query": "control 2007", "category": "disambiguation",
+    "intent": "Find Anton Corbijn's Control (2007).", "grades": {"Q1129186": 2}
+  },
+  {
+    "query": "the man in the iron mask 1998", "category": "disambiguation",
+    "intent": "Find Randall Wallace's The Man in the Iron Mask (1998).", "grades": {"Q1123463": 2}
+  },
+  {
+    "query": "alien franchise", "category": "franchise",
+    "intent": "Find mainline Alien films in the snapshot.",
+    "grades": {"Q103569": 2, "Q104814": 2, "Q108543": 2, "Q115932544": 2}
+  },
+  {
+    "query": "planet of the apes", "category": "franchise",
+    "intent": "Find Planet of the Apes films in the snapshot.",
+    "grades": {"Q11220194": 2, "Q114314695": 2}
+  },
+  {
+    "query": "vampire horror 2024", "category": "discovery",
+    "intent": "Find vampire horror released in 2024.", "grades": {"Q108552200": 2, "Q116361132": 2}
+  },
+  {
+    "query": "christmas comedy 2020", "category": "discovery",
+    "intent": "Find 2020 Christmas comedies; a 2020 Christmas musical is a partial match.",
+    "grades": {"Q101235198": 2, "Q101245383": 1, "Q101423732": 2, "Q102396311": 2, "Q104534455": 2}
+  },
+  {
+    "query": "cartoons 2023", "category": "discovery",
+    "intent": "Find animated films released in 2023.", "grades": {"Q110271518": 2, "Q111918018": 2}
+  },
+  {
+    "query": "found footage horror 2022", "category": "discovery",
+    "intent": "Find 2022 found-footage horror.", "grades": {"Q114834839": 2}
+  },
+  {
+    "query": "cyberpunk films", "category": "discovery",
+    "intent": "Find films tagged as cyberpunk in the snapshot.",
+    "grades": {"Q1050838": 2, "Q1129069": 2, "Q1147262": 2, "Q1148185": 2, "Q116149": 2, "Q184843": 2, "Q83495": 2}
+  },
+  {
+    "query": "christopher nolan films", "category": "discovery",
+    "intent": "Find films directed by Christopher Nolan.",
+    "grades": {"Q108839994": 2, "Q13417189": 2, "Q163872": 2, "Q25188": 2}
+  },
+  {
+    "query": "spaceships", "category": "discovery",
+    "intent": "Find films centered on a spacecraft journey; first contact without a crewed journey is a partial match.",
+    "grades": {"Q103569": 2, "Q104814": 2, "Q107940": 2, "Q13417189": 2, "Q20382729": 1}
+  },
+  {
+    "query": "time travel films", "category": "discovery",
+    "intent": "Find films tagged as time travel in the snapshot.",
+    "grades": {"Q102448": 2, "Q104033835": 2, "Q109331": 2, "Q115804021": 2, "Q1164095": 2, "Q13417189": 2}
+  }
+]

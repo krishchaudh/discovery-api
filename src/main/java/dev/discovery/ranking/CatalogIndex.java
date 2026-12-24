@@ -102,29 +102,35 @@ public class CatalogIndex implements AutoCloseable {
     }
 
     public List<String> search(List<String> tokens) {
-        var lexical = lexicalCandidates(tokens);
-        var queryWeights = FeatureVector.weights(tokens, 1);
-        tokens.stream().filter(GENRE_ALIASES::containsKey)
-                .flatMap(token -> GENRE_ALIASES.get(token).stream())
-                .forEach(alias -> FeatureVector.add(queryWeights, tokenize(alias), 0.8));
-        var queryFeatures = FeatureVector.of(queryWeights);
-        var features = titles.values().stream()
-                .map(title -> new ScoredTitle(title.title().id(), queryFeatures.cosine(title.searchFeatures())))
-                .filter(candidate -> candidate.score() > 0)
-                .sorted(ScoredTitle.ORDER)
-                .limit(CANDIDATE_LIMIT)
-                .map(ScoredTitle::id)
-                .toList();
-        var fused = new HashMap<String, Double>();
-        addRanks(fused, lexical, 0.65);
-        addRanks(fused, features, 0.35);
-
+        var fused = fusedScores(lexicalCandidates(tokens), featureCandidates(tokens));
         String phrase = String.join(" ", tokens);
         return fused.entrySet().stream()
                 .map(entry -> rerank(titles.get(entry.getKey()), entry.getValue(), phrase, tokens))
                 .sorted(ScoredTitle.ORDER)
                 .map(ScoredTitle::id)
                 .toList();
+    }
+
+    List<String> featureCandidates(List<String> tokens) {
+        var queryWeights = FeatureVector.weights(tokens, 1);
+        tokens.stream().filter(GENRE_ALIASES::containsKey)
+                .flatMap(token -> GENRE_ALIASES.get(token).stream())
+                .forEach(alias -> FeatureVector.add(queryWeights, tokenize(alias), 0.8));
+        var queryFeatures = FeatureVector.of(queryWeights);
+        return titles.values().stream()
+                .map(title -> new ScoredTitle(title.title().id(), queryFeatures.cosine(title.searchFeatures())))
+                .filter(candidate -> candidate.score() > 0)
+                .sorted(ScoredTitle.ORDER)
+                .limit(CANDIDATE_LIMIT)
+                .map(ScoredTitle::id)
+                .toList();
+    }
+
+    static Map<String, Double> fusedScores(List<String> lexical, List<String> features) {
+        var fused = new HashMap<String, Double>();
+        addRanks(fused, lexical, 0.65);
+        addRanks(fused, features, 0.35);
+        return fused;
     }
 
     public String titleName(String id) {
@@ -152,7 +158,7 @@ public class CatalogIndex implements AutoCloseable {
         return new ScoredTitle(candidate.title().id(), genreAffinity * (0.9 + 0.1 * eraAffinity));
     }
 
-    private List<String> lexicalCandidates(List<String> tokens) {
+    List<String> lexicalCandidates(List<String> tokens) {
         var query = new BooleanQuery.Builder();
         for (String token : tokens.stream().distinct().toList()) {
             addTerm(query, "title", token, 5);
